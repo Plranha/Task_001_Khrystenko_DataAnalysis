@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/a5afd0a94d37/Task_001_DataAnalysis
+plugins: huggingface_hub-2.8.0, langsmith-0.18.0, anyio-4.14.2
+collecting ... collected 18 items
+
+test_agents.py::test_invalid_schemas[DatasetInput-params0] PASSED        [  5%]
+test_agents.py::test_invalid_schemas[StatisticsInput-params1] PASSED     [ 11%]
+test_agents.py::test_invalid_schemas[StatisticsInput-params2] PASSED     [ 16%]
+test_agents.py::test_invalid_schemas[ReportInput-params3] PASSED         [ 22%]
+test_agents.py::test_invalid_schemas[SaveReportInput-params4] PASSED     [ 27%]
+test_agents.py::test_invalid_schemas[SearchInput-params5] PASSED         [ 33%]
+test_agents.py::test_valid_schemas PASSED                                [ 38%]
+test_agents.py::test_dataset_summary PASSED                              [ 44%]
+test_agents.py::test_statistics PASSED                                   [ 50%]
+test_agents.py::test_report_tools PASSED                                 [ 55%]
+test_agents.py::test_rag PASSED                                          [ 61%]
+test_agents.py::test_react_loop PASSED                                   [ 66%]
+test_agents.py::test_max_steps PASSED                                    [ 72%]
+test_agents.py::test_loop_detection PASSED                               [ 77%]
+test_agents.py::test_timeout PASSED                                      [ 83%]
+test_agents.py::test_hitl[True] PASSED                                   [ 88%]
+test_agents.py::test_hitl[False] PASSED                                  [ 94%]
+test_agents.py::test_timeout_during_llm PASSED                           [100%]
+
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 18 passed, 1 warning in 2.77s =========================

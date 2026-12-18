@@ -1,0 +1,963 @@
+{
+  "run_id": "70bb7fd2",
+  "mode": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "started_utc": "2026-12-18T13:21:57.695749+00:00",
+  "knowledge_count": 9,
+  "scenarios": [
+    {
+      "id": "react_data",
+      "status": "success",
+      "query": "Скільки спостережень, числових ознак та видів у наборі Iris? Перевір це за даними.",
+      "elapsed_ms": 22204.45,
+      "agent_status": "completed",
+      "steps": 2,
+      "answer": "За даними набору Iris:\n- Кількість спостережень (рядків): 150\n- Кількість числових ознак: 4 (довжина і ширина чашолистка, довжина і ширина пелюстки)\n- Кількість видів: 3 (setosa, versicolor, virginica)\n- Пропущених значень немає.",
+      "tools": [
+        {
+          "name": "dataset_summary",
+          "args": {
+            "dataset": "iris"
+          },
+          "result": {
+            "status": "success",
+            "data": {
+              "dataset": "iris",
+              "rows": 150,
+              "features": [
+                "sepal length (cm)",
+                "sepal width (cm)",
+                "petal length (cm)",
+                "petal width (cm)"
+              ],
+              "feature_count": 4,
+              "species_count": 3,
+              "species": {
+                "setosa": 50,
+                "versicolor": 50,
+                "virginica": 50
+              },
+              "missing_values": 0
+            }
+          },
+          "executed": true
+        }
+      ],
+      "trajectory": [
+        {
+          "node": "agent",
+          "step": 1,
+          "timestamp": 1797600130.2031388,
+          "output": "",
+          "tool_calls": [
+            {
+              "name": "dataset_summary",
+              "args": {
+                "dataset": "iris"
+              },
+              "id": "call_17820637364126449999",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "node": "tools",
+          "step": 1,
+          "timestamp": 1797600130.2058542,
+          "name": "dataset_summary",
+          "args": {
+            "dataset": "iris"
+          },
+          "result": {
+            "status": "success",
+            "data": {
+              "dataset": "iris",
+              "rows": 150,
+              "features": [
+                "sepal length (cm)",
+                "sepal width (cm)",
+                "petal length (cm)",
+                "petal width (cm)"
+              ],
+              "feature_count": 4,
+              "species_count": 3,
+              "species": {
+                "setosa": 50,
+                "versicolor": 50,
+                "virginica": 50
+              },
+              "missing_values": 0
+            }
+          },
+          "executed": true
+        },
+        {
+          "node": "agent",
+          "step": 2,
+          "timestamp": 1797600139.9015596,
+          "output": "За даними набору Iris:\n- Кількість спостережень (рядків): 150\n- Кількість числових ознак: 4 (довжина і ширина чашолистка, довжина і ширина пелюстки)\n- Кількість видів: 3 (setosa, versicolor, virginica)\n- Пропущених значень немає.",
+          "tool_calls": []
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "status": "success",
+      "query": "Повтори кількість спостережень із попередньої відповіді, не викликай інструменти повторно.",
+      "before": {
+        "thread_id": "70bb7fd2-memory",
+        "pid": 23,
+        "checkpoint_id": "1f1fae60-d602-64ed-8003-c5c032f67bda",
+        "next": [],
+        "step_count": 2,
+        "status": "completed",
+        "message_count": 4,
+        "tool_results": [
+          {
+            "name": "dataset_summary",
+            "args": {
+              "dataset": "iris"
+            },
+            "result": {
+              "status": "success",
+              "data": {
+                "dataset": "iris",
+                "rows": 150,
+                "features": [
+                  "sepal length (cm)",
+                  "sepal width (cm)",
+                  "petal length (cm)",
+                  "petal width (cm)"
+                ],
+                "feature_count": 4,
+                "species_count": 3,
+                "species": {
+                  "setosa": 50,
+                  "versicolor": 50,
+                  "virginica": 50
+                },
+                "missing_values": 0
+              }
+            },
+            "executed": true
+          }
+        ],
+        "pending_call": []
+      },
+      "after": {
+        "thread_id": "70bb7fd2-memory",
+        "pid": 23,
+        "checkpoint_id": "1f1fae61-3727-63b3-8006-f4e5872b0c66",
+        "next": [],
+        "step_count": 1,
+        "status": "completed",
+        "message_count": 6,
+        "tool_results": [],
+        "pending_call": []
+      },
+      "agent_status": "completed",
+      "steps": 1,
+      "answer": "Кількість спостережень у наборі Iris становить 150.",
+      "tools": [],
+      "trajectory": [
+        {
+          "node": "agent",
+          "step": 1,
+          "timestamp": 1797600150.087924,
+          "output": "Кількість спостережень у наборі Iris становить 150.",
+          "tool_calls": []
+        }
+      ]
+    },
+    {
+      "id": "agentic_rag",
+      "status": "success",
+      "query": "Чим відрізняються середнє арифметичне та стандартне відхилення?",
+      "agent_status": "completed",
+      "steps": 2,
+      "answer": "Середнє арифметичне та стандартне відхилення — це різні міри описової статистики:\n\n1. **Середнє арифметичне** обчислюється як сума всіх значень, поділена на їхню кількість. Воно характеризує центральну тенденцію або середній рівень вибірки, але нічого не говорить про те, наскільки сильно дані відрізняються одне від одного.\n2. **Стандартне відхилення** характеризує міру розкиду або варіації значень навколо цього середнього. Воно показує, наскільки типово значення у вибірці відхиляються від середнього арифметичного.",
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "args": {
+            "query": "середнє арифметичне стандартне відхилення визначення"
+          },
+          "result": {
+            "status": "success",
+            "data": {
+              "documents": [
+                {
+                  "id": "std",
+                  "text": "Стандартне відхилення (standard deviation) характеризує розкид значень навколо середнього. Для генеральної сукупності використовується квадратний корінь із середнього квадратів відхилень від середнього."
+                },
+                {
+                  "id": "mean",
+                  "text": "Середнє арифметичне обчислюється як сума значень, поділена на їх кількість. Воно характеризує центральний рівень вибірки, але не показує розкид."
+                },
+                {
+                  "id": "missing",
+                  "text": "Пропущені значення перевіряють перед обчисленням статистик. Відсутні значення можуть впливати на кількість спостережень, тому їх варто явно враховувати."
+                }
+              ]
+            }
+          },
+          "executed": true
+        }
+      ],
+      "trajectory": [
+        {
+          "node": "agent",
+          "step": 1,
+          "timestamp": 1797600159.1433713,
+          "output": "",
+          "tool_calls": [
+            {
+              "name": "search_knowledge",
+              "args": {
+                "query": "середнє арифметичне стандартне відхилення визначення"
+              },
+              "id": "call_7739443051704540058",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "node": "tools",
+          "step": 1,
+          "timestamp": 1797600159.149103,
+          "name": "search_knowledge",
+          "args": {
+            "query": "середнє арифметичне стандартне відхилення визначення"
+          },
+          "result": {
+            "status": "success",
+            "data": {
+              "documents": [
+                {
+                  "id": "std",
+                  "text": "Стандартне відхилення (standard deviation) характеризує розкид значень навколо середнього. Для генеральної сукупності використовується квадратний корінь із середнього квадратів відхилень від середнього."
+                },
+                {
+                  "id": "mean",
+                  "text": "Середнє арифметичне обчислюється як сума значень, поділена на їх кількість. Воно характеризує центральний рівень вибірки, але не показує розкид."
+                },
+                {
+                  "id": "missing",
+                  "text": "Пропущені значення перевіряють перед обчисленням статистик. Відсутні значення можуть впливати на кількість спостережень, тому їх варто явно враховувати."
+                }
+              ]
+            }
+          },
+          "executed": true
+        },
+        {
+          "node": "agent",
+          "step": 2,
+          "timestamp": 1797600168.8904314,
+          "output": "Середнє арифметичне та стандартне відхилення — це різні міри описової статистики:\n\n1. **Середнє арифметичне** обчислюється як сума всіх значень, поділена на їхню кількість. Воно характеризує центральну тенденцію або середній рівень вибірки, але нічого не говорить про те, наскільки сильно дані відрізняються одне від одного.\n2. **Стандартне відхилення** характеризує міру розкиду або варіації значень навколо цього середнього. Воно показує, наскільки типово значення у вибірці відхиляються від середнього арифметичного.",
+          "tool_calls": []
+        }
+      ]
+    },
+    {
+      "id": "plan_execute",
+      "status": "success",
+      "query": "Спочатку обчисли групові статистики довжини пелюстки (petal length (cm)) для всіх видів Iris, потім створи JSON-звіт з цими статистиками, ID plan_70bb7fd2.",
+      "elapsed_ms": 49984.74,
+      "result": {
+        "query": "Спочатку обчисли групові статистики довжини пелюстки (petal length (cm)) для всіх видів Iris, потім створи JSON-звіт з цими статистиками, ID plan_70bb7fd2.",
+        "goal": "Обчислити групові статистики довжини пелюстки для видів Iris та зберегти звіт",
+        "plan": [
+          "group_statistics",
+          "save_report"
+        ],
+        "initial_plan": [
+          "group_statistics",
+          "save_report"
+        ],
+        "current_step": 2,
+        "results": [
+          {
+            "step": 1,
+            "instruction": "group_statistics",
+            "status": "completed",
+            "answer": "Групові статистики для ознаки petal length (cm) за всіма видами Iris обчислено успішно:\n- setosa: середнє 1.462, мін 1.0, макс 1.9, стандартне відхилення 0.1719 (n=50)\n- versicolor: середнє 4.26, мін 3.0, макс 5.1, стандартне відхилення 0.4652 (n=50)\n- virginica: середнє 5.552, мін 4.5, макс 6.9, стандартне відхилення 0.5463 (n=50)",
+            "tool_results": [
+              {
+                "name": "group_statistics",
+                "args": {
+                  "species": "all",
+                  "feature": "petal length (cm)"
+                },
+                "result": {
+                  "status": "success",
+                  "data": {
+                    "dataset": "iris",
+                    "feature": "petal length (cm)",
+                    "groups": {
+                      "setosa": {
+                        "count": 50,
+                        "mean": 1.462,
+                        "std_population": 0.1719,
+                        "min": 1.0,
+                        "max": 1.9
+                      },
+                      "versicolor": {
+                        "count": 50,
+                        "mean": 4.26,
+                        "std_population": 0.4652,
+                        "min": 3.0,
+                        "max": 5.1
+                      },
+                      "virginica": {
+                        "count": 50,
+                        "mean": 5.552,
+                        "std_population": 0.5463,
+                        "min": 4.5,
+                        "max": 6.9
+                      }
+                    }
+                  }
+                },
+                "executed": true
+              }
+            ],
+            "trajectory": [
+              {
+                "node": "agent",
+                "step": 1,
+                "timestamp": 1797600179.0883968,
+                "output": "",
+                "tool_calls": [
+                  {
+                    "name": "group_statistics",
+                    "args": {
+                      "species": "all",
+                      "feature": "petal length (cm)"
+                    },
+                    "id": "call_16248468891955604082",
+                    "type": "tool_call"
+                  }
+                ]
+              },
+              {
+                "node": "tools",
+                "step": 1,
+                "timestamp": 1797600179.0901475,
+                "name": "group_statistics",
+                "args": {
+                  "species": "all",
+                  "feature": "petal length (cm)"
+                },
+                "result": {
+                  "status": "success",
+                  "data": {
+                    "dataset": "iris",
+                    "feature": "petal length (cm)",
+                    "groups": {
+                      "setosa": {
+                        "count": 50,
+                        "mean": 1.462,
+                        "std_population": 0.1719,
+                        "min": 1.0,
+                        "max": 1.9
+                      },
+                      "versicolor": {
+                        "count": 50,
+                        "mean": 4.26,
+                        "std_population": 0.4652,
+                        "min": 3.0,
+                        "max": 5.1
+                      },
+                      "virginica": {
+                        "count": 50,
+                        "mean": 5.552,
+                        "std_population": 0.5463,
+                        "min": 4.5,
+                        "max": 6.9
+                      }
+                    }
+                  }
+                },
+                "executed": true
+              },
+              {
+                "node": "agent",
+                "step": 2,
+                "timestamp": 1797600184.3546646,
+                "output": "Групові статистики для ознаки petal length (cm) за всіма видами Iris обчислено успішно:\n- setosa: середнє 1.462, мін 1.0, макс 1.9, стандартне відхилення 0.1719 (n=50)\n- versicolor: середнє 4.26, мін 3.0, макс 5.1, стандартне відхилення 0.4652 (n=50)\n- virginica: середнє 5.552, мін 4.5, макс 6.9, стандартне відхилення 0.5463 (n=50)",
+                "tool_calls": []
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "instruction": "save_report",
+            "status": "completed",
+            "answer": "Звіт із статистикою довжини пелюстки для всіх видів Iris успішно збережено у файл reports/plan_70bb7fd2.json.",
+            "tool_results": [
+              {
+                "name": "save_report",
+                "args": {
+                  "species": "all",
+                  "report_id": "plan_70bb7fd2",
+                  "feature": "petal length (cm)"
+                },
+                "result": {
+                  "status": "success",
+                  "data": {
+                    "report_id": "plan_70bb7fd2",
+                    "path": "reports/plan_70bb7fd2.json",
+                    "statistics": {
+                      "kind": "iris_analysis_report",
+                      "report_id": "plan_70bb7fd2",
+                      "dataset": "iris",
+                      "feature": "petal length (cm)",
+                      "groups": {
+                        "setosa": {
+                          "count": 50,
+                          "mean": 1.462,
+                          "std_population": 0.1719,
+                          "min": 1.0,
+                          "max": 1.9
+                        },
+                        "versicolor": {
+                          "count": 50,
+                          "mean": 4.26,
+                          "std_population": 0.4652,
+                          "min": 3.0,
+                          "max": 5.1
+                        },
+                        "virginica": {
+                          "count": 50,
+                          "mean": 5.552,
+                          "std_population": 0.5463,
+                          "min": 4.5,
+                          "max": 6.9
+                        }
+                      }
+                    }
+                  }
+                },
+                "executed": true
+              }
+            ],
+            "trajectory": [
+              {
+                "node": "agent",
+                "step": 1,
+                "timestamp": 1797600200.699533,
+                "output": "",
+                "tool_calls": [
+                  {
+                    "name": "save_report",
+                    "args": {
+                      "species": "all",
+                      "report_id": "plan_70bb7fd2",
+                      "feature": "petal length (cm)"
+                    },
+                    "id": "call_6524664790770350268",
+                    "type": "tool_call"
+                  }
+                ]
+              },
+              {
+                "node": "tools",
+                "step": 1,
+                "timestamp": 1797600200.7035694,
+                "name": "save_report",
+                "args": {
+                  "species": "all",
+                  "report_id": "plan_70bb7fd2",
+                  "feature": "petal length (cm)"
+                },
+                "result": {
+                  "status": "success",
+                  "data": {
+                    "report_id": "plan_70bb7fd2",
+                    "path": "reports/plan_70bb7fd2.json",
+                    "statistics": {
+                      "kind": "iris_analysis_report",
+                      "report_id": "plan_70bb7fd2",
+                      "dataset": "iris",
+                      "feature": "petal length (cm)",
+                      "groups": {
+                        "setosa": {
+                          "count": 50,
+                          "mean": 1.462,
+                          "std_population": 0.1719,
+                          "min": 1.0,
+                          "max": 1.9
+                        },
+                        "versicolor": {
+                          "count": 50,
+                          "mean": 4.26,
+                          "std_population": 0.4652,
+                          "min": 3.0,
+                          "max": 5.1
+                        },
+                        "virginica": {
+                          "count": 50,
+                          "mean": 5.552,
+                          "std_population": 0.5463,
+                          "min": 4.5,
+                          "max": 6.9
+                        }
+                      }
+                    }
+                  }
+                },
+                "executed": true
+              },
+              {
+                "node": "agent",
+                "step": 2,
+                "timestamp": 1797600210.729024,
+                "output": "Звіт із статистикою довжини пелюстки для всіх видів Iris успішно збережено у файл reports/plan_70bb7fd2.json.",
+                "tool_calls": []
+              }
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "after_step": 1,
+            "action": "continue",
+            "updated_steps": null,
+            "reasoning": "Групові статистики успішно обчислено на попередньому кроці, тепер необхідно виконати збереження звіту за допомогою інструменту save_report"
+          },
+          {
+            "after_step": 2,
+            "action": "finish",
+            "updated_steps": null,
+            "reasoning": "Усі заплановані кроки успішно виконано, ціль досягнута."
+          }
+        ],
+        "status": "completed"
+      }
+    },
+    {
+      "id": "hitl_approve",
+      "status": "success",
+      "query": "Видали локальний звіт з ID approve_70bb7fd2.",
+      "approved": true,
+      "persisted": true,
+      "before": {
+        "thread_id": "70bb7fd2-approve",
+        "pid": 23,
+        "checkpoint_id": "1f1fae64-23df-67ed-8001-04fe75e99405",
+        "next": [
+          "risky_tool"
+        ],
+        "step_count": 1,
+        "status": "running",
+        "message_count": 2,
+        "tool_results": [],
+        "pending_call": [
+          {
+            "name": "delete_report",
+            "args": {
+              "report_id": "approve_70bb7fd2"
+            },
+            "id": "call_9967382466174977890",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "restored": {
+        "thread_id": "70bb7fd2-approve",
+        "pid": 103,
+        "checkpoint_id": "1f1fae64-23df-67ed-8001-04fe75e99405",
+        "next": [
+          "risky_tool"
+        ],
+        "step_count": 1,
+        "status": "running",
+        "message_count": 2,
+        "tool_results": [],
+        "pending_call": [
+          {
+            "name": "delete_report",
+            "args": {
+              "report_id": "approve_70bb7fd2"
+            },
+            "id": "call_9967382466174977890",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "after": {
+        "thread_id": "70bb7fd2-approve",
+        "pid": 103,
+        "checkpoint_id": "1f1fae64-a896-6ed3-8003-edf4143a6fd4",
+        "next": [],
+        "step_count": 1,
+        "status": "completed",
+        "message_count": 4,
+        "tool_results": [
+          {
+            "name": "delete_report",
+            "args": {
+              "report_id": "approve_70bb7fd2"
+            },
+            "result": {
+              "status": "success",
+              "data": {
+                "report_id": "approve_70bb7fd2",
+                "deleted": true
+              }
+            },
+            "executed": true
+          }
+        ],
+        "pending_call": []
+      },
+      "file_exists_after": false,
+      "agent_status": "completed",
+      "steps": 1,
+      "answer": "{\"status\": \"success\", \"data\": {\"report_id\": \"approve_70bb7fd2\", \"deleted\": true}}",
+      "tools": [
+        {
+          "name": "delete_report",
+          "args": {
+            "report_id": "approve_70bb7fd2"
+          },
+          "result": {
+            "status": "success",
+            "data": {
+              "report_id": "approve_70bb7fd2",
+              "deleted": true
+            }
+          },
+          "executed": true
+        }
+      ],
+      "trajectory": [
+        {
+          "node": "agent",
+          "step": 1,
+          "timestamp": 1797600228.5970502,
+          "output": "",
+          "tool_calls": [
+            {
+              "name": "delete_report",
+              "args": {
+                "report_id": "approve_70bb7fd2"
+              },
+              "id": "call_9967382466174977890",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "node": "risky_tool",
+          "step": 1,
+          "timestamp": 1797600242.51318,
+          "name": "delete_report",
+          "args": {
+            "report_id": "approve_70bb7fd2"
+          },
+          "result": {
+            "status": "success",
+            "data": {
+              "report_id": "approve_70bb7fd2",
+              "deleted": true
+            }
+          },
+          "executed": true
+        }
+      ]
+    },
+    {
+      "id": "hitl_reject",
+      "status": "success",
+      "query": "Видали локальний звіт з ID reject_70bb7fd2.",
+      "approved": false,
+      "persisted": true,
+      "before": {
+        "thread_id": "70bb7fd2-reject",
+        "pid": 23,
+        "checkpoint_id": "1f1fae64-8247-6e23-8001-bf316361cc98",
+        "next": [
+          "risky_tool"
+        ],
+        "step_count": 1,
+        "status": "running",
+        "message_count": 2,
+        "tool_results": [],
+        "pending_call": [
+          {
+            "name": "delete_report",
+            "args": {
+              "report_id": "reject_70bb7fd2"
+            },
+            "id": "call_17079640878147886177",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "restored": {
+        "thread_id": "70bb7fd2-reject",
+        "pid": 103,
+        "checkpoint_id": "1f1fae64-8247-6e23-8001-bf316361cc98",
+        "next": [
+          "risky_tool"
+        ],
+        "step_count": 1,
+        "status": "running",
+        "message_count": 2,
+        "tool_results": [],
+        "pending_call": [
+          {
+            "name": "delete_report",
+            "args": {
+              "report_id": "reject_70bb7fd2"
+            },
+            "id": "call_17079640878147886177",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "after": {
+        "thread_id": "70bb7fd2-reject",
+        "pid": 103,
+        "checkpoint_id": "1f1fae64-a8ad-6178-8003-ecb14fd10ac6",
+        "next": [],
+        "step_count": 1,
+        "status": "rejected",
+        "message_count": 4,
+        "tool_results": [
+          {
+            "name": "delete_report",
+            "args": {
+              "report_id": "reject_70bb7fd2"
+            },
+            "result": {
+              "status": "error",
+              "error": "Оператор відхилив видалення"
+            },
+            "executed": false
+          }
+        ],
+        "pending_call": []
+      },
+      "file_exists_after": true,
+      "agent_status": "rejected",
+      "steps": 1,
+      "answer": "{\"status\": \"error\", \"error\": \"Оператор відхилив видалення\"}",
+      "tools": [
+        {
+          "name": "delete_report",
+          "args": {
+            "report_id": "reject_70bb7fd2"
+          },
+          "result": {
+            "status": "error",
+            "error": "Оператор відхилив видалення"
+          },
+          "executed": false
+        }
+      ],
+      "trajectory": [
+        {
+          "node": "agent",
+          "step": 1,
+          "timestamp": 1797600238.4963596,
+          "output": "",
+          "tool_calls": [
+            {
+              "name": "delete_report",
+              "args": {
+                "report_id": "reject_70bb7fd2"
+              },
+              "id": "call_17079640878147886177",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "node": "risky_tool",
+          "step": 1,
+          "timestamp": 1797600242.522444,
+          "name": "delete_report",
+          "args": {
+            "report_id": "reject_70bb7fd2"
+          },
+          "result": {
+            "status": "error",
+            "error": "Оператор відхилив видалення"
+          },
+          "executed": false
+        }
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "id": "approve",
+      "report_id": "approve_70bb7fd2",
+      "query": "Видали локальний звіт з ID approve_70bb7fd2.",
+      "created": {
+        "status": "success",
+        "data": {
+          "report_id": "approve_70bb7fd2",
+          "path": "reports/approve_70bb7fd2.json",
+          "statistics": {
+            "kind": "iris_analysis_report",
+            "report_id": "approve_70bb7fd2",
+            "dataset": "iris",
+            "feature": "petal length (cm)",
+            "groups": {
+              "setosa": {
+                "count": 50,
+                "mean": 1.462,
+                "std_population": 0.1719,
+                "min": 1.0,
+                "max": 1.9
+              },
+              "versicolor": {
+                "count": 50,
+                "mean": 4.26,
+                "std_population": 0.4652,
+                "min": 3.0,
+                "max": 5.1
+              },
+              "virginica": {
+                "count": 50,
+                "mean": 5.552,
+                "std_population": 0.5463,
+                "min": 4.5,
+                "max": 6.9
+              }
+            }
+          }
+        }
+      },
+      "before": {
+        "thread_id": "70bb7fd2-approve",
+        "pid": 23,
+        "checkpoint_id": "1f1fae64-23df-67ed-8001-04fe75e99405",
+        "next": [
+          "risky_tool"
+        ],
+        "step_count": 1,
+        "status": "running",
+        "message_count": 2,
+        "tool_results": [],
+        "pending_call": [
+          {
+            "name": "delete_report",
+            "args": {
+              "report_id": "approve_70bb7fd2"
+            },
+            "id": "call_9967382466174977890",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "file_exists_before": true,
+      "paused": true,
+      "trajectory": [
+        {
+          "node": "agent",
+          "step": 1,
+          "timestamp": 1797600228.5970502,
+          "output": "",
+          "tool_calls": [
+            {
+              "name": "delete_report",
+              "args": {
+                "report_id": "approve_70bb7fd2"
+              },
+              "id": "call_9967382466174977890",
+              "type": "tool_call"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reject",
+      "report_id": "reject_70bb7fd2",
+      "query": "Видали локальний звіт з ID reject_70bb7fd2.",
+      "created": {
+        "status": "success",
+        "data": {
+          "report_id": "reject_70bb7fd2",
+          "path": "reports/reject_70bb7fd2.json",
+          "statistics": {
+            "kind": "iris_analysis_report",
+            "report_id": "reject_70bb7fd2",
+            "dataset": "iris",
+            "feature": "petal length (cm)",
+            "groups": {
+              "setosa": {
+                "count": 50,
+                "mean": 1.462,
+                "std_population": 0.1719,
+                "min": 1.0,
+                "max": 1.9
+              },
+              "versicolor": {
+                "count": 50,
+                "mean": 4.26,
+                "std_population": 0.4652,
+                "min": 3.0,
+                "max": 5.1
+              },
+              "virginica": {
+                "count": 50,
+                "mean": 5.552,
+                "std_population": 0.5463,
+                "min": 4.5,
+                "max": 6.9
+              }
+            }
+          }
+        }
+      },
+      "before": {
+        "thread_id": "70bb7fd2-reject",
+        "pid": 23,
+        "checkpoint_id": "1f1fae64-8247-6e23-8001-bf316361cc98",
+        "next": [
+          "risky_tool"
+        ],
+        "step_count": 1,
+        "status": "running",
+        "message_count": 2,
+        "tool_results": [],
+        "pending_call": [
+          {
+            "name": "delete_report",
+            "args": {
+              "report_id": "reject_70bb7fd2"
+            },
+            "id": "call_17079640878147886177",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "file_exists_before": true,
+      "paused": true,
+      "trajectory": [
+        {
+          "node": "agent",
+          "step": 1,
+          "timestamp": 1797600238.4963596,
+          "output": "",
+          "tool_calls": [
+            {
+              "name": "delete_report",
+              "args": {
+                "report_id": "reject_70bb7fd2"
+              },
+              "id": "call_17079640878147886177",
+              "type": "tool_call"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

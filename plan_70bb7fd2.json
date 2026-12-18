@@ -1,0 +1,29 @@
+{
+  "kind": "iris_analysis_report",
+  "report_id": "plan_70bb7fd2",
+  "dataset": "iris",
+  "feature": "petal length (cm)",
+  "groups": {
+    "setosa": {
+      "count": 50,
+      "mean": 1.462,
+      "std_population": 0.1719,
+      "min": 1.0,
+      "max": 1.9
+    },
+    "versicolor": {
+      "count": 50,
+      "mean": 4.26,
+      "std_population": 0.4652,
+      "min": 3.0,
+      "max": 5.1
+    },
+    "virginica": {
+      "count": 50,
+      "mean": 5.552,
+      "std_population": 0.5463,
+      "min": 4.5,
+      "max": 6.9
+    }
+  }
+}
